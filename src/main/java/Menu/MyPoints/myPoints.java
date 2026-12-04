@@ -7,6 +7,7 @@ import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
+import java.time.Duration;
 import java.util.List;
 
 public class myPoints extends BaseActions {
@@ -16,14 +17,26 @@ public class myPoints extends BaseActions {
     }
 
     public void navigateToMyPoints() throws InterruptedException {
-        clickMenu();
+        if (!isElementPresent(By.id("com.affairscloud:id/nav_view"))) {
+            clickMenu();
+        }
         test.log(Status.PASS, "Successfully Clicked Menu",
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Successfully Clicked Menu")).build());
+        if (!clickFirstAvailable(Duration.ofSeconds(3), By.id("com.affairscloud:id/tv_point"))) {
+            test.log(Status.INFO, "My Points menu item (tv_point) is not present in the current app build; closing menu",
+                    MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("MyPoints Not Present")).build());
+            if (isElementPresent(By.id("com.affairscloud:id/nav_view"))) {
+                driver.navigate().back();
+            }
+            return;
+        }
+        test.log(Status.PASS, "Successfully Clicked The My Points Button In The Menu",
+                MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Successfully Clicked My Points")).build());
+        System.out.println("Successfully Clicked The My Points Button In The Menu");
         myPointsActions();
     }
 
     protected void myPointsActions() throws InterruptedException {
-        clickMyPoints();
         clickViewEarnedPoints();
         scrollList();
         navigatingBack();

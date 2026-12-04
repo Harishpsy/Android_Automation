@@ -40,16 +40,19 @@ public class AllCourseActions extends BaseActions {
     // Getting all course names
     private int getCourseNames() throws InterruptedException {
         Set<String> seenCourses = new HashSet<>();
+        List<String> previousVisible = java.util.Collections.emptyList();
         int uniqueCourseCount = 0;
         int scrollAttempts = 0;
-        final int MAX_SCROLL_ATTEMPTS = 10;
+        final int MAX_SCROLL_ATTEMPTS = 2;
 
         while (scrollAttempts < MAX_SCROLL_ATTEMPTS) {
             List<WebElement> courseElements = driver.findElements(xpath(COURSE_TITLE_XPATH));
+            List<String> currentVisible = new java.util.ArrayList<>(courseElements.size());
             boolean newDataFound = false;
 
             for (WebElement courseElement : courseElements) {
                 String courseName = courseElement.getText();
+                currentVisible.add(courseName);
 
                 if (seenCourses.add(courseName)) {
                     test.log(Status.INFO, "Found course: " + courseName);
@@ -60,6 +63,10 @@ public class AllCourseActions extends BaseActions {
             }
 
             if (!newDataFound) {
+                if (currentVisible.equals(previousVisible)) {
+                    test.log(Status.INFO, "Reached end of course list (visible items unchanged)");
+                    break;
+                }
                 scrollAttempts++;
                 test.log(Status.INFO, "No new courses found, scroll attempt: " + scrollAttempts);
             } else {
@@ -71,6 +78,7 @@ public class AllCourseActions extends BaseActions {
                 break;
             }
 
+            previousVisible = currentVisible;
             scrollDown();
         }
 

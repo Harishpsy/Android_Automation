@@ -14,14 +14,7 @@ public class contactUs extends BaseActions {
 
     public void navigateToContactUs() throws InterruptedException {
         try {
-            clickMenu();
-            test.log(Status.PASS, "Successfully clicked menu button",
-                    MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Menu Clicked")).build());
-
-            scrollToEnd();
-            test.log(Status.INFO, "Scrolled to end of menu",
-                    MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Menu Scrolled")).build());
-
+            openContactUsFromMenu();
             performingContactUsActions();
 
         } catch (Exception e) {
@@ -31,20 +24,34 @@ public class contactUs extends BaseActions {
         }
     }
 
+    private void openContactUsFromMenu() throws InterruptedException {
+        if (!isElementPresent(By.id("com.affairscloud:id/nav_view"))) {
+            clickMenu();
+            test.log(Status.PASS, "Successfully clicked menu button",
+                    MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Menu Clicked")).build());
+        }
+        if (!isElementPresent(By.id("com.affairscloud:id/tv_contact_us"))) {
+            scrollToEnd();
+            test.log(Status.INFO, "Scrolled to end of menu",
+                    MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Menu Scrolled")).build());
+        }
+        clickContactUs();
+    }
+
     private void performingContactUsActions() throws InterruptedException {
         try {
-            clickContactUs();
-            enteringText();
-            clickSubmitButton();
-
-            clickMenu();
-            test.log(Status.PASS, "Returned to menu",
-                    MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Returned to Menu")).build());
-
-            scrollToEnd();
-            clickContactUs();
             enteringText();
             navigateBack();
+
+            openContactUsFromMenu();
+            test.log(Status.PASS, "Returned to menu and reopened Contact Us",
+                    MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Returned to Menu")).build());
+            enteringText();
+            clickSubmitButton();
+            Thread.sleep(2000);
+            if (isElementPresent(By.id("com.affairscloud:id/et_contactus"))) {
+                navigateBack();
+            }
 
         } catch (Exception e) {
             test.log(Status.FAIL, "Failed to perform Contact Us actions: " + e.getMessage(),
@@ -73,8 +80,12 @@ public class contactUs extends BaseActions {
                     MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Text Entered")).build());
             System.out.println("Successfully Entered The Text");
 
-            driver.hideKeyboard();
-            test.log(Status.INFO, "Keyboard hidden");
+            try {
+                driver.hideKeyboard();
+                test.log(Status.INFO, "Keyboard hidden");
+            } catch (Exception ignored) {
+                // Keyboard already hidden
+            }
 
         } catch (Exception e) {
             test.log(Status.FAIL, "Failed to enter text: " + e.getMessage(),

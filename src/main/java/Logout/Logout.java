@@ -6,6 +6,8 @@ import com.aventstack.extentreports.MediaEntityBuilder;
 import com.aventstack.extentreports.Status;
 import io.appium.java_client.android.AndroidDriver;
 
+import org.openqa.selenium.By;
+
 import static org.openqa.selenium.By.*;
 
 public class Logout extends BaseActions {
@@ -19,8 +21,19 @@ public class Logout extends BaseActions {
 
     public void performLogoutActions() throws InterruptedException {
         try {
+            By menuBtn = By.xpath("//android.widget.ImageButton[@resource-id='com.affairscloud:id/menu_btn']");
+            for (int i = 0; i < 4 && !isElementPresent(menuBtn); i++) {
+                if (!isElementPresent(By.id("com.affairscloud:id/nav_view"))) {
+                    navigateBack();
+                } else {
+                    break;
+                }
+            }
+
             // Click menu button
-            clickMenu();
+            if (!isElementPresent(By.id("com.affairscloud:id/nav_view"))) {
+                clickMenu();
+            }
             test.log(Status.PASS, "Menu clicked successfully",
                     MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("MenuClicked")).build());
 

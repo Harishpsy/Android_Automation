@@ -3,25 +3,10 @@
 <suite name="Android Automation Suite" verbose="1" parallel="tests" thread-count="1">
 
     <!-- Primary Test Configuration -->
-        <test name="Android Test Execution">
-            <classes>
-                <class name="Tests.TestCases"/>
-            </classes>
-        </test>
-
-<!--
-     Optional: Parallel Execution
-     Uncomment to enable parallel test execution
-    <test name="Parallel Tests" parallel="methods" thread-count="3">
-        <packages>
-            <package name="org.affairscloud.Tests"/>
-        </packages>
+    <test name="Android Test Execution">
+        <classes>
+            <class name="Setup.TestCases"/>
+        </classes>
     </test>
--->
-
-    <!-- Test Listeners -->
-    <listeners>
-        <listener class-name="org.affairscloud.Utilities.TestListener"/>
-    </listeners>
 
 </suite>

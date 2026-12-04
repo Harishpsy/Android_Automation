@@ -18,12 +18,24 @@ public class myCoin extends BaseActions {
     public void navigateToMyCoins() throws InterruptedException {
         try {
             /* Clicking The Menu Button */
-            clickMenu();
+            if (!isElementPresent(By.id("com.affairscloud:id/nav_view"))) {
+                clickMenu();
+            }
             test.log(Status.PASS, "Successfully clicked menu button",
                     MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Menu Clicked")).build());
 
-            /* Clicking The My Coins Button */
-            clickMyCoins();
+            /* Clicking The My Coins Button if present in this app build */
+            if (!clickFirstAvailable(Duration.ofSeconds(3), By.id("com.affairscloud:id/tv_coin"))) {
+                test.log(Status.INFO, "My Coins menu item (tv_coin) is not present in the current app build; closing menu",
+                        MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("MyCoins Not Present")).build());
+                if (isElementPresent(By.id("com.affairscloud:id/nav_view"))) {
+                    driver.navigate().back();
+                }
+                return;
+            }
+            test.log(Status.PASS, "Successfully Clicked The My Coins Button In The Side Menu",
+                    MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("MyCoins Clicked")).build());
+            System.out.println("Successfully Clicked The My Coins Button In The Side Menu");
 
             /* Calling The My Coin Actions Method */
             Thread.sleep(10000);

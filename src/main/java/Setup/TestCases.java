@@ -50,7 +50,7 @@ import org.testng.annotations.Test;
 public class TestCases extends Base {
 
     // ================= MASTER CONTROL =================
-    private static final boolean RUN_ALL_TESTS = false; // Set to false to disable all tests
+    private static final boolean RUN_ALL_TESTS = true; // Set to false to disable all tests
     private static final boolean RUN_ALL_TESTS_FALSE = true;
 
     // ================= GROUP CONTROLS =================
@@ -96,9 +96,12 @@ public class TestCases extends Base {
     private static final String HOMEPAGE_GROUP = "homepage";                // Homepage Group
     private static final String DOUBTS_GROUP = "doubts";                    // Doubts Group
     private static final String LOGOUT_GROUP = "logout";                    // Logout Group
+    private static final String SMOKE_GROUP = "smoke";                      // Smoke Suite
+    private static final String REGRESSION_GROUP = "regression";            // Regression Suite
+    private static final String E2E_GROUP = "e2e";                          // End-to-End Suite
 
     // ================= TEST METHODS =================
-    @Test(priority = 2, groups = {LOGIN_GROUP}, enabled = RUN_LOGIN_TESTS)
+    @Test(priority = 2, groups = {LOGIN_GROUP, SMOKE_GROUP, REGRESSION_GROUP, E2E_GROUP}, enabled = RUN_LOGIN_TESTS)
     public void loginTest() {
         test = extent.createTest("Login Test", "Verify login with Google authentication");
         new LoginPage(driver).loginWithGoogle();
@@ -106,7 +109,7 @@ public class TestCases extends Base {
          MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Login Completed Successfully")).build());
     }
 
-    @Test(priority = 3, dependsOnMethods = "loginTest", groups = {MENU_GROUP}, enabled = RUN_MENU_TESTS)
+    @Test(priority = 3, dependsOnMethods = "loginTest", groups = {MENU_GROUP, SMOKE_GROUP, REGRESSION_GROUP, E2E_GROUP}, enabled = RUN_MENU_TESTS)
     public void openMenuTest() throws InterruptedException {
         test = extent.createTest("Open Menu Test", "Verify menu can be opened");
         new menubase(driver).clickMenu();
@@ -114,7 +117,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Menu Completed successfully")).build());
     }
 
-    @Test(priority = 4, dependsOnMethods = "openMenuTest", groups = {MENU_GROUP, PROFILE_GROUP}, enabled = RUN_PROFILE_TESTS && RUN_MENU_TESTS )
+    @Test(priority = 4, dependsOnMethods = "openMenuTest", groups = {MENU_GROUP, PROFILE_GROUP, SMOKE_GROUP, REGRESSION_GROUP, E2E_GROUP}, enabled = RUN_PROFILE_TESTS && RUN_MENU_TESTS )
     public void navigateToProfileTest() throws InterruptedException {
         test = extent.createTest("Profile Navigation Test", "Verify navigation to profile section");
         new ProfileActions(driver).performingProfile();
@@ -122,7 +125,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Profile section accessed successfully")).build());
     }
 
-    @Test(priority = 5, dependsOnMethods = "openMenuTest", groups = {MENU_GROUP, COURSES_GROUP}, enabled = RUN_COURSES_TESTS && RUN_MENU_TESTS)
+    @Test(priority = 5, dependsOnMethods = "openMenuTest", groups = {MENU_GROUP, COURSES_GROUP, SMOKE_GROUP, REGRESSION_GROUP}, enabled = RUN_COURSES_TESTS && RUN_MENU_TESTS)
     public void navigateToAllCoursesTest() throws InterruptedException {
         test = extent.createTest("All Courses Navigation Test", "Verify navigation to all courses section");
         new allCourse(driver).performingAllCourseActions();
@@ -131,7 +134,7 @@ public class TestCases extends Base {
 
     }
 
-    @Test(priority = 6, dependsOnMethods = "openMenuTest", groups = {MENU_GROUP, COURSES_GROUP}, enabled = RUN_COURSES_TESTS && RUN_MENU_TESTS)
+    @Test(priority = 6, dependsOnMethods = "openMenuTest", groups = {MENU_GROUP, COURSES_GROUP, SMOKE_GROUP, REGRESSION_GROUP}, enabled = RUN_COURSES_TESTS && RUN_MENU_TESTS)
     public void navigateToMyCourseTest() throws InterruptedException {
         test = extent.createTest("My Courses Navigation Test", "Verify navigation to my courses section");
         new myCourse(driver).clickingMyCourse();
@@ -139,7 +142,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("My courses section accessed successfully")).build());
     }
 
-    @Test(priority = 7, dependsOnMethods = "openMenuTest", groups = {MENU_GROUP, EBOOKS_GROUP}, enabled = RUN_EBOOKS_TESTS && RUN_MENU_TESTS)
+    @Test(priority = 7, dependsOnMethods = "openMenuTest", groups = {MENU_GROUP, EBOOKS_GROUP, SMOKE_GROUP, REGRESSION_GROUP}, enabled = RUN_EBOOKS_TESTS && RUN_MENU_TESTS)
     public void navigateToMyEbooksTest() throws InterruptedException {
         test = extent.createTest("My Ebooks Navigation Test", "Verify navigation to my ebooks section");
         new myEbooks(driver).navigateToMyEbooks();
@@ -148,7 +151,7 @@ public class TestCases extends Base {
 
     }
 
-    @Test(priority = 8, dependsOnMethods = "openMenuTest", groups = {MENU_GROUP, NOTES_GROUP}, enabled = RUN_NOTES_TESTS && RUN_MENU_TESTS)
+    @Test(priority = 8, dependsOnMethods = "openMenuTest", groups = {MENU_GROUP, NOTES_GROUP, REGRESSION_GROUP}, enabled = RUN_NOTES_TESTS && RUN_MENU_TESTS)
     public void navigateToMyNotesTest() throws InterruptedException {
         test = extent.createTest("My Notes Navigation Test", "Verify navigation to my notes section");
         new MyNotes(driver).navigateToMyNotes();
@@ -156,7 +159,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("My notes section accessed successfully")).build());
     }
 
-    @Test(priority = 9, groups = {MENU_GROUP, COINS_GROUP}, enabled = RUN_COINS_TESTS && RUN_MENU_TESTS)
+    @Test(priority = 9, groups = {MENU_GROUP, COINS_GROUP, REGRESSION_GROUP}, enabled = RUN_COINS_TESTS && RUN_MENU_TESTS)
     public void navigateToMyCoinTest() throws InterruptedException {
         test = extent.createTest("My Coins Navigation Test", "Verify navigation to my coins section");
         new myCoin(driver).navigateToMyCoins();
@@ -164,7 +167,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("My coins section accessed successfully")).build());
     }
 
-    @Test(priority = 10, groups = {MENU_GROUP, POINTS_GROUP}, enabled = RUN_POINTS_TESTS && RUN_MENU_TESTS)
+    @Test(priority = 10, groups = {MENU_GROUP, POINTS_GROUP, REGRESSION_GROUP}, enabled = RUN_POINTS_TESTS && RUN_MENU_TESTS)
     public void navigateToMyPointsTest() throws InterruptedException {
         test = extent.createTest("My Points Navigation Test", "Verify navigation to my points section");
         test.log(Status.INFO, "Navigating to my points");
@@ -174,7 +177,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("My points section accessed successfull")).build());
     }
 
-    @Test(priority = 11, groups = {MENU_GROUP, PURCHASE_GROUP}, enabled = RUN_PURCHASE_TESTS && RUN_MENU_TESTS)
+    @Test(priority = 11, groups = {MENU_GROUP, PURCHASE_GROUP, REGRESSION_GROUP, E2E_GROUP}, enabled = RUN_PURCHASE_TESTS && RUN_MENU_TESTS)
     public void navigateToMyPurchaseTest() throws InterruptedException {
         test = extent.createTest("My Purchase Navigation Test", "Verify navigation to my purchase section");
         new myPurchase(driver).navigateToMyPurchase();
@@ -182,7 +185,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("My purchases section accessed successfullyy")).build());
     }
 
-    @Test(priority = 12, groups = {MENU_GROUP, SETTINGS_GROUP}, enabled = RUN_SETTINGS_TESTS && RUN_MENU_TESTS)
+    @Test(priority = 12, groups = {MENU_GROUP, SETTINGS_GROUP, REGRESSION_GROUP, E2E_GROUP}, enabled = RUN_SETTINGS_TESTS && RUN_MENU_TESTS)
     public void navigateToAppSettingsTest() throws InterruptedException {
         test = extent.createTest("App Settings Navigation Test", "Verify navigation to app settings");
         new appSetting(driver).navigateToAppSettings();
@@ -190,7 +193,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("App settings accessed successfully")).build());
     }
 
-    @Test(priority = 13, groups = {MENU_GROUP, INVITE_GROUP}, enabled = RUN_INVITE_TESTS && RUN_MENU_TESTS)
+    @Test(priority = 13, groups = {MENU_GROUP, INVITE_GROUP, REGRESSION_GROUP}, enabled = RUN_INVITE_TESTS && RUN_MENU_TESTS)
     public void navigateToInviteFriendsTest() throws InterruptedException {
         test = extent.createTest("Invite Friends Navigation Test", "Verify navigation to invite friends section");
         test.log(Status.INFO, "Navigating to invite friends");
@@ -199,7 +202,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Invite friends section accessed successfully")).build());
     }
 
-    @Test(priority = 14, groups = {MENU_GROUP, ABOUT_GROUP}, enabled = RUN_ABOUT_TESTS && RUN_MENU_TESTS)
+    @Test(priority = 14, groups = {MENU_GROUP, ABOUT_GROUP, REGRESSION_GROUP}, enabled = RUN_ABOUT_TESTS && RUN_MENU_TESTS)
     public void navigateToAboutUsTest() throws InterruptedException {
         test = extent.createTest("About Us Navigation Test", "Verify navigation to about us section");
         new aboutUs(driver).navigateToAboutUs();
@@ -207,7 +210,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("About us section accessed successfullyy")).build());
     }
 
-    @Test(priority = 15, groups = {MENU_GROUP, CONTACT_GROUP}, enabled = RUN_CONTACT_TESTS && RUN_MENU_TESTS)
+    @Test(priority = 15, groups = {MENU_GROUP, CONTACT_GROUP, REGRESSION_GROUP}, enabled = RUN_CONTACT_TESTS && RUN_MENU_TESTS)
     public void navigateToContactUsTest() throws InterruptedException {
         test = extent.createTest("Contact Us Navigation Test", "Verify navigation to contact us section");
         new contactUs(driver).navigateToContactUs();
@@ -215,7 +218,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Contact us section accessed successfully")).build());
     }
 
-    @Test(priority = 16, groups = {PREFERENCE_GROUP}, enabled = RUN_PREFERENCE_TESTS)
+    @Test(priority = 16, groups = {PREFERENCE_GROUP, REGRESSION_GROUP}, enabled = RUN_PREFERENCE_TESTS)
     public void preferenceTest() {
         test = extent.createTest("Preference Test", "Verify preference settings functionality");
         new preference(driver).navigateToPreference();
@@ -223,7 +226,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Preference settings tested successfully")).build());
     }
 
-    @Test(priority = 17, groups = {NOTIFICATION_GROUP}, enabled = RUN_NOTIFICATION_TESTS)
+    @Test(priority = 17, groups = {NOTIFICATION_GROUP, REGRESSION_GROUP}, enabled = RUN_NOTIFICATION_TESTS)
     public void notificationTest() {
         test = extent.createTest("Notification Test", "Verify notification functionality");
         new notification(driver).performingNotificationActions();
@@ -231,7 +234,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Notifications tested successfully")).build());
     }
 
-    @Test(priority = 18, groups = {PREFERENCE_BANNER_GROUP}, enabled = RUN_PREFERENCE_BANNER_TESTS)
+    @Test(priority = 18, groups = {PREFERENCE_BANNER_GROUP, SMOKE_GROUP, REGRESSION_GROUP, E2E_GROUP}, enabled = RUN_PREFERENCE_BANNER_TESTS)
     public void preferenceBannerTest() {
         test = extent.createTest("Preference Banner Test", "Verify preference banner functionality");
         new PreferenceBanner(driver).performPreferenceBannerAction();
@@ -239,7 +242,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Preference banner tested successfullyy")).build());
     }
 
-    @Test(priority = 19, groups = {HOMEPAGE_GROUP}, enabled = RUN_HOMEPAGE_TESTS)
+    @Test(priority = 19, groups = {HOMEPAGE_GROUP, REGRESSION_GROUP, E2E_GROUP}, enabled = RUN_HOMEPAGE_TESTS)
     public void homepageEbooksTest() throws InterruptedException {
         test = extent.createTest("Homepage Ebooks Test", "Verify homepage ebooks functionality");
         new ebooks(driver).performingEbooksActions();
@@ -247,7 +250,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Homepage ebooks tested successfully")).build());
     }
 
-    @Test(priority = 20, groups = {HOMEPAGE_GROUP}, enabled = RUN_HOMEPAGE_TESTS)
+    @Test(priority = 20, groups = {HOMEPAGE_GROUP, REGRESSION_GROUP, E2E_GROUP}, enabled = RUN_HOMEPAGE_TESTS)
     public void homepageArticleTest() throws InterruptedException {
         test = extent.createTest("Homepage Articles Test", "Verify homepage articles functionality");
         new articles(driver).performingArticlesActions();
@@ -255,7 +258,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Homepage articles tested successfully")).build());
     }
 
-    @Test(priority = 21, groups = {COURSES_GROUP}, enabled = RUN_COURSES_TESTS)
+    @Test(priority = 21, groups = {COURSES_GROUP, SMOKE_GROUP, REGRESSION_GROUP, E2E_GROUP}, enabled = RUN_COURSES_TESTS)
     public void allCourseTabTest() throws InterruptedException {
         test = extent.createTest("All Course Tab Test", "Verify all course tab functionality");
         new allCourseTab(driver).clickingAllCoursetab();
@@ -263,7 +266,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("All course tab tested successfully")).build());
     }
 
-    @Test(priority = 22, groups = {COURSES_GROUP}, enabled = RUN_COURSES_TESTS)
+    @Test(priority = 22, groups = {COURSES_GROUP, REGRESSION_GROUP, E2E_GROUP}, enabled = RUN_COURSES_TESTS)
     public void allCourseActionsTest() throws InterruptedException {
         test = extent.createTest("All Course Actions Test", "Verify all course actions functionality");
         new AllCourseActions(driver).performingAllCourseActions();
@@ -271,7 +274,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("All course actions tested successfully")).build());
     }
 
-    @Test(priority = 23, groups = {COURSES_GROUP}, enabled = RUN_COURSES_TESTS)
+    @Test(priority = 23, groups = {COURSES_GROUP, REGRESSION_GROUP, E2E_GROUP}, enabled = RUN_COURSES_TESTS)
     public void filterTest() throws InterruptedException {
         test = extent.createTest("Course Filter Test", "Verify course filter functionality");
         new filter(driver).performFilterAction();
@@ -279,7 +282,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Course filters tested successfullyy")).build());
     }
 
-    @Test(priority = 24, groups = {COURSES_GROUP}, enabled = RUN_COURSES_TESTS)
+    @Test(priority = 24, groups = {COURSES_GROUP, REGRESSION_GROUP, E2E_GROUP}, enabled = RUN_COURSES_TESTS)
     public void subscribeAndUnsubscribeTest() throws InterruptedException {
         test = extent.createTest("Subscribe/Unsubscribe Test", "Verify course subscription functionality");
         new SubscribedAndNonSubscribed(driver).performingSubscribeAndUnsubscribeActions();
@@ -287,7 +290,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Subscription functionality tested successfully")).build());
     }
 
-    @Test(priority = 25, groups = {COURSES_GROUP}, enabled = RUN_COURSES_TESTS)
+    @Test(priority = 25, groups = {COURSES_GROUP, REGRESSION_GROUP}, enabled = RUN_COURSES_TESTS)
     public void nonSubscribedCourseActionsTest() throws InterruptedException {
         test = extent.createTest("Non-Subscribed Course Test", "Verify non-subscribed course actions");
         new NonSubscribed(driver).performNonSubscribedActions();
@@ -295,7 +298,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Non-subscribed course actions tested successfully")).build());
     }
 
-    @Test(priority = 26, groups = {COURSES_GROUP}, enabled = RUN_COURSES_TESTS)
+    @Test(priority = 26, groups = {COURSES_GROUP, REGRESSION_GROUP}, enabled = RUN_COURSES_TESTS)
     public void subscribedCourseTest() throws InterruptedException {
         test = extent.createTest("Subscribed Course Test", "Verify subscribed course functionality");
         new subscribedcoursemodule(driver).performingSubscribedCourseAction();
@@ -303,7 +306,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Subscribed course actions tested successfully")).build());
     }
 
-    @Test(priority = 27, groups = {COURSES_GROUP}, enabled = RUN_COURSES_TESTS)
+    @Test(priority = 27, groups = {COURSES_GROUP, REGRESSION_GROUP, E2E_GROUP}, enabled = RUN_COURSES_TESTS)
     public void Path() throws InterruptedException {
         test = extent.createTest("Course Path Test", "Verify course path functionality");
         Path path = new Path(driver);
@@ -312,7 +315,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Course path tested successfully")).build());
     }
 
-    @Test(priority = 28, groups = {COURSES_GROUP}, enabled = RUN_COURSES_TESTS)
+    @Test(priority = 28, groups = {COURSES_GROUP, REGRESSION_GROUP, E2E_GROUP}, enabled = RUN_COURSES_TESTS)
     public void Article() throws InterruptedException {
         test = extent.createTest("Course Articles Test", "Verify course articles functionality");
         Article article = new Article(driver);
@@ -321,7 +324,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Course articles tested successfully")).build());
     }
 
-    @Test(priority = 29, groups = {COURSES_GROUP}, enabled = RUN_COURSES_TESTS)
+    @Test(priority = 29, groups = {COURSES_GROUP, REGRESSION_GROUP}, enabled = RUN_COURSES_TESTS)
     public void Videos() throws InterruptedException {
         test = extent.createTest("Course Videos Test", "Verify course videos functionality");
         Video video = new Video(driver);
@@ -330,7 +333,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Course videos tested successfully")).build());
     }
 
-    @Test(priority = 30, groups = {COURSES_GROUP}, enabled = RUN_COURSES_TESTS)
+    @Test(priority = 30, groups = {COURSES_GROUP, REGRESSION_GROUP, E2E_GROUP}, enabled = RUN_COURSES_TESTS)
     public void Quizzes() throws InterruptedException {
         test = extent.createTest("Course Quizzes Test", "Verify course quizzes functionality");
         Quiz quiz = new Quiz(driver);
@@ -339,7 +342,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Course quizzes tested successfully")).build());
     }
 
-    @Test(priority = 31, groups = {COURSES_GROUP}, enabled = RUN_COURSES_TESTS)
+    @Test(priority = 31, groups = {COURSES_GROUP, REGRESSION_GROUP}, enabled = RUN_COURSES_TESTS)
     public void Ebooks() throws InterruptedException {
         test = extent.createTest("Course Ebooks Test", "Verify course ebooks functionality");
         Ebook ebook = new Ebook(driver);
@@ -348,7 +351,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Course ebooks tested successfully")).build());
     }
 
-    @Test(priority = 32, groups = {COURSES_GROUP}, enabled = RUN_COURSES_TESTS)
+    @Test(priority = 32, groups = {COURSES_GROUP, REGRESSION_GROUP, E2E_GROUP}, enabled = RUN_COURSES_TESTS)
     public void Free() throws InterruptedException {
         test = extent.createTest("Free Content Test", "Verify free content functionality");
         Free free = new Free(driver);
@@ -357,7 +360,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Free content tested successfully")).build());
     }
 
-    @Test(priority = 33, groups = {COURSES_GROUP}, enabled = RUN_COURSES_TESTS)
+    @Test(priority = 33, groups = {COURSES_GROUP, REGRESSION_GROUP, E2E_GROUP}, enabled = RUN_COURSES_TESTS)
     public void Details() throws InterruptedException {
         test = extent.createTest("Course Details Test", "Verify course details functionality");
         Details details = new Details(driver);
@@ -366,7 +369,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Course details tested successfully")).build());
     }
 
-    @Test(priority = 34, groups = {COURSES_GROUP}, enabled = RUN_MYCOURSE_TESTS)
+    @Test(priority = 34, groups = {COURSES_GROUP, REGRESSION_GROUP, E2E_GROUP}, enabled = RUN_MYCOURSE_TESTS)
     public void MyCourse() throws InterruptedException {
         test = extent.createTest("My Courses Test", "Verify my courses functionality");
         new MyCourses(driver).performMyCourseAction();
@@ -374,7 +377,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("My courses tested successfully")).build());
     }
 
-    @Test(priority = 35, groups = {DOUBTS_GROUP}, enabled = RUN_DOUBTS_TESTS)
+    @Test(priority = 35, groups = {DOUBTS_GROUP, SMOKE_GROUP, REGRESSION_GROUP, E2E_GROUP}, enabled = RUN_DOUBTS_TESTS)
     public void doubtsTest() {
         test = extent.createTest("Doubts Test", "Verify doubts functionality");
         new Doubt(driver).peformDoubtsAction();
@@ -382,7 +385,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Doubts feature tested successfully")).build());
     }
 
-    @Test(priority = 36, groups = {DOUBTS_GROUP}, enabled = RUN_DOUBTS_TESTS)
+    @Test(priority = 36, groups = {DOUBTS_GROUP, REGRESSION_GROUP}, enabled = RUN_DOUBTS_TESTS)
     public void CreateDoubt() throws InterruptedException {
         test = extent.createTest("Create Doubt Test", "Verify creating a doubt");
         new CreatingDoubt(driver).performCreatingDoubtActions();
@@ -390,7 +393,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Doubt created successfully")).build());
     }
 
-    @Test(priority = 37, groups = {DOUBTS_GROUP}, enabled = RUN_DOUBTS_TESTS)
+    @Test(priority = 37, groups = {DOUBTS_GROUP, REGRESSION_GROUP}, enabled = RUN_DOUBTS_TESTS)
     public void DoubtFilter() throws InterruptedException {
         test = extent.createTest("Doubt Filter Test", "Verify doubt filter functionality");
         new DoubtFilter(driver).performDoubtFilter();
@@ -398,7 +401,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Doubt filter tested successfully")).build());
     }
 
-    @Test(priority = 38, groups = {DOUBTS_GROUP}, enabled = RUN_DOUBTS_TESTS)
+    @Test(priority = 38, groups = {DOUBTS_GROUP, REGRESSION_GROUP}, enabled = RUN_DOUBTS_TESTS)
     public void allDoubtsActionTest() throws InterruptedException {
         test = extent.createTest("All Doubts Test", "Verify all doubts functionality");
         new AllDoubts(driver).performAllDoubtsActions();
@@ -406,7 +409,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("All doubts tested successfully")).build());
     }
 
-    @Test(priority = 39, groups = {DOUBTS_GROUP}, enabled = RUN_DOUBTS_TESTS)
+    @Test(priority = 39, groups = {DOUBTS_GROUP, REGRESSION_GROUP}, enabled = RUN_DOUBTS_TESTS)
     public void myDoubtsActionsTest() throws InterruptedException {
         test = extent.createTest("My Doubts Test", "Verify my doubts functionality");
         new myDoubts(driver).performMyDoubtsActions();
@@ -414,7 +417,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("My doubts tested successfully")).build());
     }
 
-    @Test(priority = 40, groups = {DOUBTS_GROUP}, enabled = RUN_DOUBTS_TESTS)
+    @Test(priority = 40, groups = {DOUBTS_GROUP, REGRESSION_GROUP}, enabled = RUN_DOUBTS_TESTS)
     public void myAnswerActionsTest() throws InterruptedException {
         test = extent.createTest("My Answers Test", "Verify my answers functionality");
         new MyAnswer(driver).performMyAnswerActions();
@@ -422,7 +425,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("My answers tested successfully")).build());
     }
 
-    @Test(priority = 41, groups = {DOUBTS_GROUP}, enabled = RUN_DOUBTS_TESTS)
+    @Test(priority = 41, groups = {DOUBTS_GROUP, REGRESSION_GROUP}, enabled = RUN_DOUBTS_TESTS)
     public void followedActionsTest() {
         test = extent.createTest("Followed Doubts Test", "Verify followed doubts functionality");
         new followed(driver).performFollowedAction();
@@ -430,7 +433,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Followed doubts tested successfully")).build());
     }
 
-    @Test(priority = 42, groups = {DOUBTS_GROUP}, enabled = RUN_DOUBTS_TESTS)
+    @Test(priority = 42, groups = {DOUBTS_GROUP, REGRESSION_GROUP}, enabled = RUN_DOUBTS_TESTS)
     public void pointsTest() throws InterruptedException {
         test = extent.createTest("Points System Test", "Verify points system functionality");
         test.log(Status.INFO, "Testing points system");
@@ -439,7 +442,7 @@ public class TestCases extends Base {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Points system tested successfully")).build());
     }
 
-    @Test(priority = 43, enabled = RUN_ALL_TESTS)
+    @Test(priority = 43, groups = {LOGOUT_GROUP, SMOKE_GROUP, REGRESSION_GROUP, E2E_GROUP}, enabled = RUN_LOGOUT_TESTS)
     public void logoutTest() throws InterruptedException {
         test = extent.createTest("Logout Test", "Verify logout functionality");
         new Logout(driver).performLogoutActions();

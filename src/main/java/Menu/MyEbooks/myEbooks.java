@@ -19,6 +19,7 @@ import static org.openqa.selenium.By.xpath;
 
 public class myEbooks extends BaseActions {
 
+    private static final String APP_PACKAGE = "com.affairscloud";
     private final Map<String, String> beforeClickingEbook = new HashMap<> ();
     private final Map<String, String> collectEbookListData = new HashMap<> ();
 
@@ -229,9 +230,18 @@ public class myEbooks extends BaseActions {
 
     /**
      * Performs actions in the PDF viewer, such as toggling orientation and navigating back.
+     * If an external PDF viewer (e.g. Google Drive PDF Viewer) was launched, navigates back to the app.
      */
     @Test(dependsOnMethods = "clickingDownloadButton")
     public void pdfViewerActions() throws InterruptedException {
+        if (!isInApp()) {
+            String externalPkg = safeGetCurrentPackage();
+            System.out.println("External PDF viewer detected (" + externalPkg + "). Returning to " + APP_PACKAGE + "...");
+            test.log(Status.INFO, "External PDF viewer opened (" + externalPkg + "); navigating back to app",
+                    MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("External_PDF_Viewer")).build());
+            returnToApp();
+            return;
+        }
 
         /*Rotating The ebook */
         toggleOrientation ();
@@ -242,7 +252,6 @@ public class myEbooks extends BaseActions {
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Suceessfully Clicked The ThreeDots")).build());
 
         // Click the "Share" button using ID: com.affairscloud:id/title
-        WebDriverWait wait = new WebDriverWait ( driver, Duration.ofSeconds ( 30 ) );
         clickElement ( id ( "com.affairscloud:id/title" ) );
         test.log( Status.PASS, "Successfully clicked the Share button",
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Successfully clicked the Share button")).build());
@@ -257,32 +266,75 @@ public class myEbooks extends BaseActions {
         test.log( Status.PASS, "Successfully clicked the PDF Viewer button",
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Successfully clicked the PDF Viewer button")).build());
 
-        // Click the back arrow using ID: com.affairscloud:id/ivArrowBack
-        Thread.sleep ( 2000 );
+        exitInAppPdfViewer();
+    }
 
-        try {
-            WebElement backArrow = driver.findElement ( id ( "com.affairscloud:id/ivArrowBack" ) );
-            if (backArrow.isDisplayed ()) {
-                clickElement ( id ( "com.affairscloud:id/ivArrowBack" ) );
-                test.log( Status.PASS, "Successfully clicked the Back Arrow button",
-                        MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Successfully clicked the Back Arrow button")).build());
-            } else {
-                System.out.println ( "The back arrow was not found." );
-                test.log( Status.PASS, "The back arrow was not found.",
-                        MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("The back arrow was not found.")).build());
-            }
-        }catch (NoSuchElementException e ){
-
-            driver.manage ().timeouts ().implicitlyWait ( Duration.ofSeconds ( 30 ) );
-            WebElement clickScreen = driver.findElement ( xpath ( "//android.widget.RelativeLayout[@resource-id=\"com.affairscloud:id/pdfView\"]" ) );
-            clickScreen.click ();
-            test.log( Status.PASS, "Successfully clicked the My-ebook Screen",
-                    MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Successfully clicked the My-ebook Screen")).build());
-
-            Thread.sleep ( 3000 );
-            clickElement ( id ( "com.affairscloud:id/ivArrowBack" ) );
-            test.log( Status.PASS, "Successfully clicked the Back Arrow button",
+    private void exitInAppPdfViewer() throws InterruptedException {
+        Thread.sleep(2000);
+        if (clickFirstAvailable(Duration.ofSeconds(5), id("com.affairscloud:id/ivArrowBack"))) {
+            test.log(Status.PASS, "Successfully clicked the Back Arrow button",
                     MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Successfully clicked the Back Arrow button")).build());
+            return;
+        }
+
+        if (clickFirstAvailable(Duration.ofSeconds(5), xpath("//android.widget.RelativeLayout[@resource-id=\"com.affairscloud:id/pdfView\"]"))) {
+            test.log(Status.PASS, "Successfully clicked the My-ebook Screen",
+                    MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Successfully clicked the My-ebook Screen")).build());
+            Thread.sleep(2000);
+            if (clickFirstAvailable(Duration.ofSeconds(5), id("com.affairscloud:id/ivArrowBack"))) {
+                test.log(Status.PASS, "Successfully clicked the Back Arrow button",
+                        MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Successfully clicked the Back Arrow button")).build());
+                return;
+            }
+        }
+
+        System.out.println("Back arrow not present; falling back to system back navigation.");
+        driver.navigate().back();
+        Thread.sleep(2000);
+        returnToApp();
+    }
+
+    private boolean isInApp() {
+        try {
+            return APP_PACKAGE.equals(driver.getCurrentPackage());
+        } catch (Exception e) {
+            System.out.println("Unable to determine current package: " + e.getMessage());
+            return false;
+        }
+    }
+
+    private String safeGetCurrentPackage() {
+        try {
+            return driver.getCurrentPackage();
+        } catch (Exception e) {
+            return "unknown";
+        }
+    }
+
+    private void returnToApp() throws InterruptedException {
+        for (int attempt = 1; attempt <= 2; attempt++) {
+            if (isInApp()) {
+                return;
+            }
+            System.out.println("Current package is '" + safeGetCurrentPackage() + "', navigating back (attempt " + attempt + ")...");
+            driver.navigate().back();
+            Thread.sleep(2000);
+        }
+
+        if (!isInApp()) {
+            System.out.println("Still outside " + APP_PACKAGE + " (" + safeGetCurrentPackage() + "), activating app...");
+            driver.activateApp(APP_PACKAGE);
+            Thread.sleep(3000);
+        }
+
+        if (isInApp()) {
+            test.log(Status.PASS, "Successfully navigated back to " + APP_PACKAGE,
+                    MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Returned_To_App")).build());
+            System.out.println("Successfully returned to " + APP_PACKAGE);
+        } else {
+            test.log(Status.FAIL, "Failed to return to " + APP_PACKAGE + ". Current package: " + safeGetCurrentPackage(),
+                    MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Return_To_App_Fail")).build());
+            System.out.println("Failed to return to " + APP_PACKAGE + ". Current package: " + safeGetCurrentPackage());
         }
     }
 
@@ -313,8 +365,7 @@ public class myEbooks extends BaseActions {
         test.log( Status.PASS, "Successfully clicked the Read icon",
                 MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Successfully clicked the Read icon")).build());
         System.out.println ( "Successfully clicked the Read icon." );
-
-
+        Thread.sleep ( 3000 );
     }
 
     private void verifyEbookNamesInListPage() throws InterruptedException {

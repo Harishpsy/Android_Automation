@@ -28,7 +28,9 @@ public class MyNotes extends BaseActions {
     public void navigateToMyNotes() throws InterruptedException {
         try {
             /* Calling the clickMenu Method */
-            // clickMenu();
+            if (!isElementPresent(By.id("com.affairscloud:id/item_my_notes"))) {
+                clickMenu();
+            }
             test.log(Status.PASS, "Successfully Clicked The Menu Button",
                     MediaEntityBuilder.createScreenCaptureFromBase64String(captureScreenshot("Clicked Menu Button")).build());
             System.out.println("Successfully Clicked The Menu Button");

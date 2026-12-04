@@ -1,0 +1,129 @@
+[38;5;112m[Appium][0m Welcome to Appium v2.15.0
+[38;5;112m[Appium][0m Non-default server args:
+[38;5;112m[Appium][0m { address: [32m'127.0.0.1'[39m }
+[38;5;112m[Appium][0m The autodetected Appium home path: C:\Users\Lenovo Desktop 03\.appium
+[38;5;112m[Appium][0m Attempting to load driver uiautomator2...
+[38;5;112m[Appium][0m Attempting to load driver windows...
+[38;5;112m[Appium][0m Requiring driver at C:\Users\Lenovo Desktop 03\.appium\node_modules\appium-windows-driver\build\index.js
+[38;5;112m[Appium][0m Requiring driver at C:\Users\Lenovo Desktop 03\.appium\node_modules\appium-uiautomator2-driver\build\index.js
+[38;5;112m[Appium][0m WindowsDriver has been successfully loaded in 9.326s
+[38;5;112m[Appium][0m AndroidUiautomator2Driver has been successfully loaded in 19.324s
+[38;5;112m[Appium][0m Appium REST http interface listener started on http://127.0.0.1:4723
+[38;5;112m[Appium][0m Available drivers:
+[38;5;112m[Appium][0m   - uiautomator2@4.0.0 (automationName 'UiAutomator2')
+[38;5;112m[Appium][0m   - windows@4.0.1 (automationName 'Windows')
+[38;5;112m[Appium][0m Available plugins:
+[38;5;112m[Appium][0m   - universal-xml@1.0.27
+[38;5;112m[Appium][0m   - images@3.0.27
+[38;5;112m[Appium][0m No plugins activated. Use the --use-plugins flag with names of plugins to activate
+[38;5;86m[HTTP][0m [37m-->[39m [37mGET[39m [37m/status[39m [90m{}[39m
+[38;5;229m[AppiumDriver@b0c8][0m Calling AppiumDriver.getStatus() with args: []
+[38;5;229m[AppiumDriver@b0c8][0m Responding to client with driver.getStatus() result: {"ready":true,"message":"The server is ready to accept new connections","build":{"version":"2.15.0"}}
+[38;5;86m[HTTP][0m [37m<-- GET /status [39m[32m200[39m [90m4 ms - 111[39m [90m[39m
+[38;5;86m[HTTP][0m [37m-->[39m [37mGET[39m [37m/status[39m [90m{}[39m
+[38;5;229m[AppiumDriver@b0c8][0m Calling AppiumDriver.getStatus() with args: []
+[38;5;229m[AppiumDriver@b0c8][0m Responding to client with driver.getStatus() result: {"ready":true,"message":"The server is ready to accept new connections","build":{"version":"2.15.0"}}
+[38;5;86m[HTTP][0m [37m<-- GET /status [39m[32m200[39m [90m1 ms - 111[39m [90m[39m
+[38;5;86m[HTTP][0m Request idempotency key: 56670baa-e134-49b2-bff1-e3da0d9df01f
+[38;5;86m[HTTP][0m [37m-->[39m [37mPOST[39m [37m/session[39m [90m{"capabilities":{"firstMatch":[{"appium:noReset":true,"appium:udid":"emulator-5554","appium:autoGrantPermissions":true,"appium:newCommandTimeout":120,"appium:nativeWebScreenshot":true,"appium:appActivity":"com.affairscloud.SplashScreenActivity","appium:deviceName":"emulator-5554","platformName":"ANDROID","appium:automationName":"UiAutomator2","appium:appPackage":"com.affairscloud","appium:ensureWebviewsHavePages":true}]}}[39m
+[38;5;229m[AppiumDriver@b0c8][0m Calling AppiumDriver.createSession() with args: [null,null,{"firstMatch":[{"appium:noReset":true,"appium:udid":"emulator-5554","appium:autoGrantPermissions":true,"appium:newCommandTimeout":120,"appium:nativeWebScreenshot":true,"appium:appActivity":"com.affairscloud.SplashScreenActivity","appium:deviceName":"emulator-5554","platformName":"ANDROID","appium:automationName":"UiAutomator2","appium:appPackage":"com.affairscloud","appium:ensureWebviewsHavePages":true}]}]
+[38;5;229m[AppiumDriver@b0c8][0m Event 'newSessionRequested' logged at 1796360988080 (10:39:48 GMT+0530 (India Standard Time))
+[38;5;112m[Appium][0m Attempting to find matching driver for automationName 'UiAutomator2' and platformName 'ANDROID'
+[38;5;112m[Appium][0m The 'uiautomator2' driver was installed and matched caps.
+[38;5;112m[Appium][0m Will require it at C:\Users\Lenovo Desktop 03\.appium\node_modules\appium-uiautomator2-driver
+[38;5;112m[Appium][0m Requiring driver at C:\Users\Lenovo Desktop 03\.appium\node_modules\appium-uiautomator2-driver\build\index.js
+[38;5;229m[AppiumDriver@b0c8][0m Appium v2.15.0 creating new AndroidUiautomator2Driver (v4.0.0) session
+[38;5;229m[AppiumDriver@b0c8][0m Checking BaseDriver versions for Appium and AndroidUiautomator2Driver
+[38;5;229m[AppiumDriver@b0c8][0m Appium's BaseDriver version is 9.15.0
+[38;5;229m[AppiumDriver@b0c8][0m AndroidUiautomator2Driver's BaseDriver version is 9.15.0
+[38;5;-75m[AndroidUiautomator2Driver@6738][0m 
+[38;5;-75m[AndroidUiautomator2Driver@6738][0m Creating session with W3C capabilities: {
+  "alwaysMatch": {
+    "platformName": "ANDROID",
+    "appium:noReset": true,
+    "appium:udid": "emulator-5554",
+    "appium:autoGrantPermissions": true,
+    "appium:newCommandTimeout": 120,
+    "appium:nativeWebScreenshot": true,
+    "appium:appActivity": "com.affairscloud.SplashScreenActivity",
+    "appium:deviceName": "emulator-5554",
+    "appium:automationName": "UiAutomator2",
+    "appium:appPackage": "com.affairscloud",
+    "appium:ensureWebviewsHavePages": true
+  },
+  "firstMatch": [
+    {}
+  ]
+}
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m Session created with session id: 9f3d255a-ef02-4b37-9360-68f038dd2327
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Found 3 'build-tools' folders under 'D:\Android Mobile Automation\commandlinetools-win-11076708_latest' (newest first):
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m     D:\Android Mobile Automation\commandlinetools-win-11076708_latest\build-tools\36.1.0
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m     D:\Android Mobile Automation\commandlinetools-win-11076708_latest\build-tools\35.0.0
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m     D:\Android Mobile Automation\commandlinetools-win-11076708_latest\build-tools\34.0.0
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Using 'adb.exe' from 'D:\Android Mobile Automation\commandlinetools-win-11076708_latest\platform-tools\adb.exe'
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Running 'D:\Android Mobile Automation\commandlinetools-win-11076708_latest\platform-tools\adb.exe -P 5037 start-server'
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m Retrieving device list
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Trying to find connected Android devices
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Getting connected devices
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Connected devices: [{"udid":"emulator-5554","state":"device"}]
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m Using device: emulator-5554
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Using 'adb.exe' from 'D:\Android Mobile Automation\commandlinetools-win-11076708_latest\platform-tools\adb.exe'
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Running 'D:\Android Mobile Automation\commandlinetools-win-11076708_latest\platform-tools\adb.exe -P 5037 start-server'
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Setting device id to emulator-5554
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m Starting 'com.affairscloud' directly on the device
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Running 'D:\Android Mobile Automation\commandlinetools-win-11076708_latest\platform-tools\adb.exe -P 5037 -s emulator-5554 shell getprop ro.build.version.sdk'
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Current device property 'ro.build.version.sdk': 36
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Getting device platform version
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Running 'D:\Android Mobile Automation\commandlinetools-win-11076708_latest\platform-tools\adb.exe -P 5037 -s emulator-5554 shell getprop ro.build.version.release'
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Current device property 'ro.build.version.release': 16
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Device API level: 36
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m Relaxing hidden api policy
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Running 'D:\Android Mobile Automation\commandlinetools-win-11076708_latest\platform-tools\adb.exe -P 5037 -s emulator-5554 shell 'settings put global hidden_api_policy_pre_p_apps 1;settings put global hidden_api_policy_p_apps 1;settings put global hidden_api_policy 1''
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Running 'D:\Android Mobile Automation\commandlinetools-win-11076708_latest\platform-tools\adb.exe -P 5037 -s emulator-5554 wait-for-device'
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Running 'D:\Android Mobile Automation\commandlinetools-win-11076708_latest\platform-tools\adb.exe -P 5037 -s emulator-5554 shell echo ping'
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m Pushing settings apk to the device...
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Getting package info for 'io.appium.settings'
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Running 'D:\Android Mobile Automation\commandlinetools-win-11076708_latest\platform-tools\adb.exe -P 5037 -s emulator-5554 shell dumpsys package io.appium.settings'
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Using 'aapt2.exe' from 'D:\Android Mobile Automation\commandlinetools-win-11076708_latest\build-tools\36.1.0\aapt2.exe'
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Reading package manifest: ''D:\\Android Mobile Automation\\commandlinetools-win-11076708_latest\\build-tools\\36.1.0\\aapt2.exe' dump badging 'C:\\Users\\Lenovo Desktop 03\\.appium\\node_modules\\appium-uiautomator2-driver\\node_modules\\io.appium.settings\\apks\\settings_apk-debug.apk''
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m The version name of the installed 'io.appium.settings' is greater or equal to the application version name ('5.12.22' >= '5.12.22')
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m There is no need to install/upgrade 'C:\Users\Lenovo Desktop 03\.appium\node_modules\appium-uiautomator2-driver\node_modules\io.appium.settings\apks\settings_apk-debug.apk'
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Running 'D:\Android Mobile Automation\commandlinetools-win-11076708_latest\platform-tools\adb.exe -P 5037 -s emulator-5554 shell dumpsys activity services io.appium.settings'
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m io.appium.settings is already running. There is no need to reset its permissions.
+[38;5;51m[9f3d255a][0m[38;5;160m[Logcat][0m Starting logs capture with command: 'D:\\Android Mobile Automation\\commandlinetools-win-11076708_latest\\platform-tools\\adb.exe' -P 5037 -s emulator-5554 logcat -v threadtime
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m Forwarding UiAutomator2 Server port 6790 to local port 8201
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Forwarding system: 8201 to device: 6790
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Running 'D:\Android Mobile Automation\commandlinetools-win-11076708_latest\platform-tools\adb.exe -P 5037 -s emulator-5554 forward tcp:8201 tcp:6790'
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Getting package info for 'io.appium.uiautomator2.server'
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Running 'D:\Android Mobile Automation\commandlinetools-win-11076708_latest\platform-tools\adb.exe -P 5037 -s emulator-5554 shell dumpsys package io.appium.uiautomator2.server'
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Getting install status for io.appium.uiautomator2.server.test
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m No app capability. Assuming it is already on the device
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Running 'D:\Android Mobile Automation\commandlinetools-win-11076708_latest\platform-tools\adb.exe -P 5037 -s emulator-5554 shell cmd package list packages'
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m 'io.appium.uiautomator2.server.test' is installed
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Reading package manifest: ''D:\\Android Mobile Automation\\commandlinetools-win-11076708_latest\\build-tools\\36.1.0\\aapt2.exe' dump badging 'C:\\Users\\Lenovo Desktop 03\\.appium\\node_modules\\appium-uiautomator2-driver\\node_modules\\appium-uiautomator2-server\\apks\\appium-uiautomator2-server-v7.2.3.apk''
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m The version name of the installed 'io.appium.uiautomator2.server' is greater or equal to the application version name ('7.2.3' >= '7.2.3')
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m Server packages status: [{"installState":"sameVersionInstalled","appPath":"C:\\Users\\Lenovo Desktop 03\\.appium\\node_modules\\appium-uiautomator2-driver\\node_modules\\appium-uiautomator2-server\\apks\\appium-uiautomator2-server-v7.2.3.apk","appId":"io.appium.uiautomator2.server"},{"installState":"sameVersionInstalled","appPath":"C:\\Users\\Lenovo Desktop 03\\.appium\\node_modules\\appium-uiautomator2-driver\\node_modules\\appium-uiautomator2-server\\apks\\appium-uiautomator2-server-debug-androidTest.apk","appId":"io.appium.uiautomator2.server.test"}]
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m Server packages are not going to be (re)installed
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m Waiting up to 30000ms for services to be available
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Running 'D:\Android Mobile Automation\commandlinetools-win-11076708_latest\platform-tools\adb.exe -P 5037 -s emulator-5554 shell pm list instrumentation'
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m Instrumentation target 'io.appium.uiautomator2.server.test/androidx.test.runner.AndroidJUnitRunner' is available
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Adding packages ["io.appium.settings","io.appium.uiautomator2.server","io.appium.uiautomator2.server.test"] to Doze whitelist
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Got the following command chunks to execute: [["dumpsys","deviceidle","whitelist","+io.appium.settings",";","dumpsys","deviceidle","whitelist","+io.appium.uiautomator2.server",";","dumpsys","deviceidle","whitelist","+io.appium.uiautomator2.server.test",";"]]
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Running 'D:\Android Mobile Automation\commandlinetools-win-11076708_latest\platform-tools\adb.exe -P 5037 -s emulator-5554 shell dumpsys deviceidle whitelist +io.appium.settings ; dumpsys deviceidle whitelist +io.appium.uiautomator2.server ; dumpsys deviceidle whitelist +io.appium.uiautomator2.server.test ;'
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m Performing shallow cleanup of automation leftovers
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m No obsolete sessions have been detected (socket hang up)
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Running 'D:\Android Mobile Automation\commandlinetools-win-11076708_latest\platform-tools\adb.exe -P 5037 -s emulator-5554 shell am force-stop io.appium.uiautomator2.server'
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Running 'D:\Android Mobile Automation\commandlinetools-win-11076708_latest\platform-tools\adb.exe -P 5037 -s emulator-5554 shell am force-stop io.appium.uiautomator2.server.test'
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m Starting UIAutomator2 server 7.2.3
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m Using UIAutomator2 server from 'C:\Users\Lenovo Desktop 03\.appium\node_modules\appium-uiautomator2-driver\node_modules\appium-uiautomator2-server\apks\appium-uiautomator2-server-v7.2.3.apk' and test from 'C:\Users\Lenovo Desktop 03\.appium\node_modules\appium-uiautomator2-driver\node_modules\appium-uiautomator2-server\apks\appium-uiautomator2-server-debug-androidTest.apk'
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m Waiting up to 30000ms for UiAutomator2 to be online...
+[38;5;51m[9f3d255a][0m[38;5;229m[ADB][0m Creating ADB subprocess with args: ["-P","5037","-s","emulator-5554","shell","am","instrument","-w","-e","disableAnalytics","true","io.appium.uiautomator2.server.test/androidx.test.runner.AndroidJUnitRunner"]
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m Matched '/status' to command name 'getStatus'
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m Proxying [GET /status] to [GET http://127.0.0.1:8201/status] with no body
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m socket hang up
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m Matched '/status' to command name 'getStatus'
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m Proxying [GET /status] to [GET http://127.0.0.1:8201/status] with no body
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m socket hang up
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m Matched '/status' to command name 'getStatus'
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m Proxying [GET /status] to [GET http://127.0.0.1:8201/status] with no body
+[38;5;51m[9f3d255a][0m[38;5;-75m[AndroidUiautomator2Driver@6738][0m socket hang up

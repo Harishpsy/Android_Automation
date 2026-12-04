@@ -36,3 +36,12 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Screenshots & Images ###
+screenshots/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.bmp

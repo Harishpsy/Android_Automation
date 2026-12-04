@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Android End-to-End Suite" verbose="1" parallel="tests" thread-count="1">
+
+    <test name="End-to-End Test Execution">
+        <groups>
+            <run>
+                <include name="e2e"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="Setup.TestCases"/>
+        </classes>
+    </test>
+
+</suite>

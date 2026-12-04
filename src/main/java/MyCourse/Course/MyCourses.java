@@ -26,7 +26,6 @@ public class MyCourses extends BaseActions {
         try {
             clickMyCourse();
             ALLCOURSEMODULE.performingAllCourseActions();
-            scrollToBeginning();
             clickingParticularCourse();
             navigateBack();
             clickingParticularCourse();
