@@ -6,6 +6,7 @@ import com.aventstack.extentreports.Status;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 /**
  * Handles article discovery and interaction flows from the Homepage.
@@ -44,6 +45,20 @@ public class articles extends BaseActions {
                     captureScreenshot("ArticleActionsFailed"));
             throw e;
         }
+    }
+
+    /**
+     * Lightweight smoke check: opens a Homepage article, verifies content loads, and navigates back.
+     */
+    public void smokeOpenAndVerifyArticle() throws InterruptedException {
+        clickingArticle();
+        wait.until(ExpectedConditions.or(
+                ExpectedConditions.visibilityOfElementLocated(HomepageLocators.ARTICLE_DETAIL_TITLE),
+                ExpectedConditions.visibilityOfElementLocated(HomepageLocators.ARTICLE_DETAIL_WEBVIEW)
+        ));
+        logStep(Status.PASS, "Smoke: article detail page opened and content loaded", null);
+        navigateBack();
+        recoverToHome();
     }
 
     private void clickingArticle() throws InterruptedException {

@@ -39,4 +39,16 @@ public class HomepageTests extends BaseTest {
     public void homepageArticleTest() throws InterruptedException {
         new articles(getDriver()).performingArticlesActions();
     }
+
+    @Test(priority = 19, groups = {"homepage", "smoke"},
+            description = "Smoke: open homepage article, verify content loads, and come back")
+    public void smokeArticleTest() throws InterruptedException {
+        new articles(getDriver()).smokeOpenAndVerifyArticle();
+    }
+
+    @Test(priority = 20, groups = {"homepage", "smoke"},
+            description = "Smoke: open homepage ebook, download, and come back")
+    public void smokeEbookDownloadTest() throws InterruptedException {
+        new ebooks(getDriver()).smokeDownloadEbook();
+    }
 }

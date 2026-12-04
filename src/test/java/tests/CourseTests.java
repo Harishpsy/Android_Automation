@@ -79,6 +79,12 @@ public class CourseTests extends BaseTest {
         new Quiz(getDriver()).performQuizActions();
     }
 
+    @Test(priority = 30, groups = {"courses", "smoke"},
+            description = "Smoke: open quiz, attend and submit, and come back")
+    public void smokeQuizTest() throws InterruptedException {
+        new Quiz(getDriver()).smokeAttendAndSubmitQuiz();
+    }
+
     @Test(priority = 31, groups = {"courses", "regression"},
             description = "Verify course ebooks functionality")
     public void Ebooks() throws InterruptedException {

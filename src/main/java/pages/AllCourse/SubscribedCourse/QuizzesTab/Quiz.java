@@ -1,12 +1,15 @@
 package pages.AllCourse.SubscribedCourse.QuizzesTab;
 
 import Locators.AllCourseLocators;
+import Locators.CourseFlowLocators;
 import Setup.BaseActions;
 import com.aventstack.extentreports.Status;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
+import pages.AllCourse.AllCourseTab.allCourseTab;
 
+import java.time.Duration;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -40,6 +43,47 @@ public class Quiz extends BaseActions {
                     captureScreenshot("Quiz Error"));
             throw e;
         }
+    }
+
+    /**
+     * Lightweight smoke check: opens All Courses -> first course -> Quizzes -> Unattempted,
+     * attends a quiz, pauses it, opens the same quiz from Paused tab (scrolling if needed),
+     * selects a choice, submits the quiz, navigates to the Solution page, and returns to Home.
+     */
+    public void smokeAttendAndSubmitQuiz() throws InterruptedException {
+        recoverToHome();
+        new allCourseTab(driver).clickingAllCoursetab();
+        clickElement(AllCourseLocators.FIRST_COURSE_CARD_TITLE);
+        clickingQuizTab();
+        clickIfPresent(AllCourseLocators.QUIZ_UNATTEMPTED_FILTER, Duration.ofSeconds(5));
+        String quizTitle = getText(AllCourseLocators.QUIZ_FIRST_TITLE);
+
+        // 1. Open unattempted quiz, select a choice, and pause it
+        clickElement(AllCourseLocators.QUIZ_FIRST_ROW);
+        clickIfPresent(AllCourseLocators.QUIZ_INSTRUCTIONS_CLOSE, Duration.ofSeconds(5));
+        clickElement(AllCourseLocators.QUIZ_FIRST_OPTION);
+        clickElement(AllCourseLocators.QUIZ_PAUSE_BUTTON);
+        clickIfPresent(AllCourseLocators.QUIZ_LEAVE_CONFIRM, Duration.ofSeconds(5));
+
+        // 2. Open Paused tab, scroll until the same quiz is visible, and resume it
+        clickElement(AllCourseLocators.QUIZ_PAUSED_FILTER);
+        for (int i = 0; i < 8; i++) {
+            if (clickIfPresent(AllCourseLocators.quizByTitle(quizTitle), Duration.ofSeconds(3))) {
+                break;
+            }
+            scrollDown();
+        }
+
+        // 3. Select a choice, open Grid -> SUBMIT -> OK, and navigate to Solution page
+        clickIfPresent(AllCourseLocators.QUIZ_INSTRUCTIONS_CLOSE, Duration.ofSeconds(5));
+        clickElement(AllCourseLocators.QUIZ_FIRST_OPTION);
+        clickElement(AllCourseLocators.QUIZ_GRID_BUTTON);
+        clickElement(AllCourseLocators.QUIZ_DRAWER_SUBMIT);
+        clickElement(AllCourseLocators.QUIZ_SUBMIT_OK);
+        clickElement(AllCourseLocators.QUIZ_VIEW_SOLUTION);
+
+        logStep(Status.PASS, "Smoke: paused, resumed, submitted quiz, and opened Solution page: " + quizTitle, null);
+        recoverToHome();
     }
 
     protected void clickingQuizTab() {

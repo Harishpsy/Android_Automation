@@ -6,6 +6,7 @@ import com.aventstack.extentreports.Status;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import pages.Doubts.Doubt.Doubt;
 
 import java.time.Duration;
 
@@ -41,6 +42,23 @@ public class CreatingDoubt extends BaseActions {
         wait.until(ExpectedConditions.visibilityOfElementLocated(DoubtsLocators.RULES_LINK));
         clickRules();
         navigateBack();
+    }
+
+    /**
+     * Lightweight smoke check: opens Doubts, creates a doubt, and returns to Home.
+     */
+    public void smokeCreateDoubt() {
+        new Doubt(driver).ensureOnDoubtsTab();
+        createDoubt();
+        clickExam();
+        searchCourse();
+        selectCourse();
+        clickConfirm();
+        enterQuestionText();
+        handleImageUpload();
+        clickNextButton();
+        logStep(Status.PASS, "Smoke: created doubt and returning back", null);
+        recoverToHome();
     }
 
     private void createDoubt() {

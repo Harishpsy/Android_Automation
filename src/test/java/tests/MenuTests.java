@@ -42,7 +42,7 @@ public class MenuTests extends BaseTest {
         new myCourse(getDriver()).clickingMyCourse();
     }
 
-    @Test(priority = 7, dependsOnMethods = "openMenuTest", groups = {"menu", "ebooks", "smoke", "regression"},
+    @Test(priority = 7, dependsOnMethods = "openMenuTest", groups = {"menu", "ebooks", "regression"},
             description = "Verify navigation to my ebooks section")
     public void navigateToMyEbooksTest() throws InterruptedException {
         new myEbooks(getDriver()).navigateToMyEbooks();

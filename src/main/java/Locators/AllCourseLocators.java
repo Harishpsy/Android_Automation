@@ -76,6 +76,24 @@ public final class AllCourseLocators {
     public static final By QUIZZES_TAB = By.xpath("//android.widget.LinearLayout[@content-desc=\"Quizzes\"]");
     public static final By QUIZ_TITLE = By.xpath(
             "(//*[@resource-id=\"com.affairscloud:id/rlPublishedLayout\"])/child::*//android.widget.TextView[@resource-id=\"com.affairscloud:id/tvMockTestTittle\"]");
+    public static final By QUIZ_UNATTEMPTED_FILTER = AppiumBy.id("com.affairscloud:id/quizUnAttempt");
+    public static final By QUIZ_PAUSED_FILTER = AppiumBy.id("com.affairscloud:id/quizPause");
+    public static final By FIRST_COURSE_CARD_TITLE = By.xpath("(//*[@resource-id='com.affairscloud:id/courses_title'])[1]");
+    public static final By QUIZ_FIRST_TITLE = By.xpath(
+            "(//*[@resource-id='com.affairscloud:id/rlPublishedLayout']//*[@resource-id='com.affairscloud:id/tvMockTestTittle'])[1]");
+    public static final By QUIZ_FIRST_ROW = By.xpath("(//*[@resource-id='com.affairscloud:id/rlPublishedLayout'])[1]");
+    public static final By QUIZ_INSTRUCTIONS_CLOSE = AppiumBy.id("com.affairscloud:id/iv_close");
+    public static final By QUIZ_FIRST_OPTION = By.xpath("(//*[@resource-id='com.affairscloud:id/rl_options'])[1]");
+    public static final By QUIZ_PAUSE_BUTTON = AppiumBy.id("com.affairscloud:id/btn_submit");
+    public static final By QUIZ_GRID_BUTTON = AppiumBy.id("com.affairscloud:id/iv_solution");
+    public static final By QUIZ_LEAVE_CONFIRM = AppiumBy.id("com.affairscloud:id/leave_quiz");
+    public static final By QUIZ_DRAWER_SUBMIT = By.xpath("//*[@text='SUBMIT' or @text='Submit']");
+    public static final By QUIZ_SUBMIT_OK = AppiumBy.id("com.affairscloud:id/tv_ok");
+    public static final By QUIZ_VIEW_SOLUTION = AppiumBy.id("com.affairscloud:id/tvViewSolution");
+
+    public static By quizByTitle(String title) {
+        return By.xpath("//*[@resource-id='com.affairscloud:id/tvMockTestTittle' and @text='" + title + "']");
+    }
 
     // --- FreeTab ---
     public static final By FREE_TAB = By.xpath("//android.widget.LinearLayout[@content-desc=\"Free\"]");

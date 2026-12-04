@@ -1,12 +1,17 @@
 package pages.Homepage.Ebooks;
 
 import Locators.HomepageLocators;
+import Locators.MenuLocators;
 import pages.Menu.MyEbooks.myEbooks;
 import Setup.BaseActions;
 import com.aventstack.extentreports.Status;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 /**
  * Handles eBook discovery and interaction flows from the Homepage.
@@ -36,6 +41,25 @@ public class ebooks extends BaseActions {
         clickingEbook();
         myEbookActions.performEbookActions();
         scrollToBeginning();
+    }
+
+    /**
+     * Lightweight smoke check: opens a Homepage eBook, clicks Download, and navigates back.
+     */
+    public void smokeDownloadEbook() throws InterruptedException {
+        clickingEbook();
+        if (clickIfPresent(MenuLocators.EBOOK_DOWNLOAD_BUTTON, Duration.ofSeconds(10))) {
+            logStep(Status.PASS, "Smoke: clicked eBook Download button, waiting for download to complete...", null);
+            new WebDriverWait(driver, Duration.ofSeconds(30)).until(ExpectedConditions.or(
+                    ExpectedConditions.visibilityOfElementLocated(MenuLocators.EBOOK_READ_BUTTON),
+                    ExpectedConditions.invisibilityOfElementLocated(MenuLocators.EBOOK_DOWNLOAD_BUTTON)
+            ));
+            logStep(Status.PASS, "Smoke: eBook download completed", null);
+        } else {
+            logStep(Status.INFO, "Smoke: eBook Download button not shown (may already be downloaded)", null);
+        }
+        navigateBack();
+        recoverToHome();
     }
 
     private void clickingEbook() throws InterruptedException {

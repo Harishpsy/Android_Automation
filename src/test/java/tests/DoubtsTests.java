@@ -25,6 +25,12 @@ public class DoubtsTests extends BaseTest {
         new CreatingDoubt(getDriver()).performCreatingDoubtActions();
     }
 
+    @Test(priority = 36, groups = {"doubts", "smoke"},
+            description = "Smoke: create a doubt and return")
+    public void smokeCreateDoubtTest() {
+        new CreatingDoubt(getDriver()).smokeCreateDoubt();
+    }
+
     @Test(priority = 37, groups = {"doubts", "regression"},
             description = "Verify doubt filter functionality")
     public void DoubtFilter() throws InterruptedException {
