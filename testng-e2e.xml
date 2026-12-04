@@ -9,7 +9,11 @@
             </run>
         </groups>
         <classes>
-            <class name="Setup.TestCases"/>
+            <class name="tests.LoginTests"/>
+            <class name="tests.MenuTests"/>
+            <class name="tests.HomepageTests"/>
+            <class name="tests.CourseTests"/>
+            <class name="tests.DoubtsTests"/>
         </classes>
     </test>
 

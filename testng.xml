@@ -2,10 +2,13 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="Android Automation Suite" verbose="1" parallel="tests" thread-count="1">
 
-    <!-- Primary Test Configuration -->
     <test name="Android Test Execution">
         <classes>
-            <class name="Setup.TestCases"/>
+            <class name="tests.LoginTests"/>
+            <class name="tests.MenuTests"/>
+            <class name="tests.HomepageTests"/>
+            <class name="tests.CourseTests"/>
+            <class name="tests.DoubtsTests"/>
         </classes>
     </test>
 

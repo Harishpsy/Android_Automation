@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Android Parallel 3-Device Suite" verbose="1" parallel="tests" thread-count="3">
+
+    <!-- Device 1: Menu, Profile, Preferences, Notifications & Homepage -->
+    <test name="Device-1-Menu-Home">
+        <parameter name="udid" value="emulator-5554"/>
+        <parameter name="appiumUrl" value="http://127.0.0.1:4723"/>
+        <parameter name="systemPort" value="8201"/>
+        <groups>
+            <run>
+                <include name="login"/>
+                <include name="menu"/>
+                <include name="preference"/>
+                <include name="notification"/>
+                <include name="preferenceBanner"/>
+                <include name="homepage"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="tests.LoginTests"/>
+            <class name="tests.MenuTests"/>
+            <class name="tests.HomepageTests"/>
+        </classes>
+    </test>
+
+    <!-- Device 2: All Courses, Filters, Subscribed/Non-Subscribed & My Course -->
+    <test name="Device-2-Courses">
+        <parameter name="udid" value="emulator-5556"/>
+        <parameter name="appiumUrl" value="http://127.0.0.1:4725"/>
+        <parameter name="systemPort" value="8202"/>
+        <groups>
+            <run>
+                <include name="login"/>
+                <include name="courses"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="tests.LoginTests"/>
+            <class name="tests.CourseTests"/>
+        </classes>
+    </test>
+
+    <!-- Device 3: Doubts & Logout -->
+    <test name="Device-3-Doubts-Logout">
+        <parameter name="udid" value="emulator-5558"/>
+        <parameter name="appiumUrl" value="http://127.0.0.1:4727"/>
+        <parameter name="systemPort" value="8203"/>
+        <groups>
+            <run>
+                <include name="login"/>
+                <include name="doubts"/>
+                <include name="logout"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="tests.LoginTests"/>
+            <class name="tests.DoubtsTests"/>
+        </classes>
+    </test>
+
+</suite>

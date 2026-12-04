@@ -37,8 +37,9 @@ build/
 ### Mac OS ###
 .DS_Store
 
-### Screenshots & Images ###
+### Screenshots & Reports ###
 screenshots/
+test-reports/
 *.png
 *.jpg
 *.jpeg
